@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>a little something for you ♡</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101510;
+      --panel: #151d16;
+      --green: #b8d9b8;
+      --muted: #78977b;
+      --line: #304632;
+      --pink: #e6a8b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 0%, #1a281b 0%, var(--bg) 58%);
+      color: var(--green);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    main { width: min(100%, 620px); }
+    .window {
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 94%, transparent);
+      box-shadow: 0 18px 70px #0008;
+      padding: clamp(20px, 5vw, 38px);
+      position: relative;
+      overflow: hidden;
+    }
+    .window::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2px;
+      background: linear-gradient(transparent, #8cb58d, transparent);
+      opacity: .6;
+    }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 13px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .prompt { color: var(--muted); margin: 0 0 8px; }
+    h1 {
+      margin: 12px 0 8px;
+      text-align: center;
+      font-size: clamp(23px, 6vw, 34px);
+      line-height: 1.25;
+      letter-spacing: .035em;
+      font-weight: 700;
+      color: #e0eee0;
+    }
+    .subtitle { text-align: center; color: var(--muted); font-size: 11px; }
+    .ascii {
+      white-space: pre;
+      overflow-x: auto;
+      text-align: center;
+      color: var(--pink);
+      line-height: 1.25;
+      font-size: clamp(11px, 2.8vw, 15px);
+      margin: 18px auto 22px;
+    }
+    .rule { border: 0; border-top: 1px dashed var(--line); margin: 25px 0; }
+    input {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: #0c110d;
+      color: #e0eee0;
+      font: inherit;
+    }
+    input:focus { border-color: #8cb58d; box-shadow: 0 0 0 2px #8cb58d22; }
+    button {
+      border: 1px solid #668b69;
+      border-radius: 0;
+      padding: 11px 16px;
+      background: #1c2a1e;
+      color: #d7ead7;
+      font: inherit;
+      cursor: pointer;
+      transition: background .18s, transform .18s;
+    }
+    button:hover { background: #293d2b; }
+    button:active { transform: translateY(1px); }
+    .wide { width: 100%; }
+    .error { min-height: 24px; color: #e6a8b8; font-size: 12px; }
+    .hidden { display: none !important; }
+    .letter { max-width: 470px; margin: 24px auto 0; white-space: pre-line; }
+    .letter p { margin: 0 0 17px; }
+    .salute { color: #e0eee0; }
+    .signature { color: var(--pink); }
+    .invite { text-align: center; margin-top: 30px; }
+    .invite-question { color: #e0eee0; margin-bottom: 14px; }
+    .yes { min-width: 190px; color: #ffe4eb; border-color: #a76e80; background: #34212a; }
+    .yes:hover { background: #4a2b38; }
+    .answer { margin-top: 20px; color: var(--pink); text-align: center; }
+    .footer { margin-top: 27px; color: #66836a; font-size: 10px; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .window { animation: appear .55s ease-out both; }
+      @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="window" id="gate" aria-labelledby="gate-title">
+      <div class="topline"><span>private access terminal</span><span>NO. 001 ♡</span></div>
+      <p class="prompt">&gt; this page is private.</p>
+      <p class="prompt" id="gate-title">&gt; answer the question to enter:</p>
+      <p style="color:#e0eee0; margin:22px 0 10px;">who is your favourite drummer?</p>
+      <form id="password-form">
+        <input id="password" type="password" placeholder="your answer..." autocomplete="off" autofocus aria-label="Password">
+        <button class="wide" type="submit">[ ENTER ]</button>
+        <div class="error" id="error" aria-live="polite"></div>
+      </form>
+      <div class="footer">a tiny secret, just for you ♡</div>
+    </section>
+
+    <section class="window hidden" id="card" aria-labelledby="greeting-title">
+      <div class="topline"><span>you made it in</span><span>HAPPY 2027 ♡</span></div>
+      <pre class="ascii" aria-label="A wrapped present">
+          .------------.
+         /____________/|
+         |     ||     | |
+         |   \ || /   | |
+         |    \||/    | |
+         |-----++-----| /
+         |_____/\_____|/
+              ||
+          ___/  \___
+      </pre>
+      <h1 id="greeting-title">HAPPY NEW YEAR!</h1>
+      <div class="subtitle">* * * a little letter for you * * *</div>
+      <hr class="rule">
+      <div class="letter">
+        <p class="salute">dear you,</p>
+        <p>happy new year!! ♡</p>
+        <p>i hope this year brings you a million little reasons to smile, warm evenings, unexpected adventures, and moments you wish you could keep forever.</p>
+        <p>i hope you feel loved, appreciated, and happy — not just on the special days, but on all the ordinary ones, too.</p>
+        <p>thank you for being in my life. i'm really, really glad it's you.</p>
+        <p>and i have one more little wish for the new year...</p>
+        <p class="signature">with lots of love,<br>your favourite drummer ♡</p>
+      </div>
+      <hr class="rule">
+      <div class="invite">
+        <div class="invite-question">so... would you like to go on a date with me?</div>
+        <button class="yes" id="yes-button" type="button">[ YES, ABSOLUTELY ]</button>
+        <div class="answer hidden" id="answer" aria-live="polite">
+          i was hoping you'd say yes. ♡<br>
+          date details coming soon...<br>
+          <span style="color:#78977b">(get ready for some date-y wate-y)</span>
+        </div>
+      </div>
+      <div class="footer">made with love & a little bit of code ♡</div>
+    </section>
+  </main>
+
+  <script>
+    // Accepted answers are intentionally flexible: edit this list if you want.
+    const acceptedAnswers = ["yaroslav", "yarik", "my boyfriend", "you"];
+
+    const normalize = value => value
+      .toLocaleLowerCase()
+      .trim()
+      .replace(/ё/g, "е")
+      .replace(/\s+/g, " ");
+
+    document.getElementById("password-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const answer = normalize(document.getElementById("password").value);
+      if (acceptedAnswers.includes(answer)) {
+        document.getElementById("gate").classList.add("hidden");
+        document.getElementById("card").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("error").textContent = "> access denied. try again, sweetheart ♡";
+      }
+    });
+
+    document.getElementById("yes-button").addEventListener("click", () => {
+      document.getElementById("answer").classList.remove("hidden");
+      document.getElementById("yes-button").textContent = "[ YAY!! ♡ ]";
+      document.getElementById("yes-button").disabled = true;
+    });
+  </script>
+</body>
+</html>
