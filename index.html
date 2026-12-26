@@ -129,24 +129,31 @@
       <p class="prompt">&gt; this page is private.</p>
       <p class="prompt" id="gate-title">&gt; answer the question to enter:</p>
       <p style="color:#e0eee0; margin:22px 0 10px;">why?</p>
-      <form id="password-form">
-        <input id="password" type="password" placeholder="because..." autocomplete="off" autofocus aria-label="Password">
-        <button class="wide" type="submit">[ ENTER ]</button>
-        <div class="error" id="error" aria-live="polite"></div>
-      </form>
-      <div class="footer">a tiny secret, just for you ♡</div>
-    </section>
-
-    <section class="window" id="gate" aria-labelledby="gate-title">
-      <div class="topline"><span>private access terminal</span><span>NO. 001 ♡</span></div>
-      <p class="prompt">&gt; this page is private.</p>
-      <p class="prompt" id="gate-title">&gt; answer the question to enter:</p>
-      <p style="color:#e0eee0; margin:22px 0 10px;">why?</p>
-      <form id="password-form">
-        <input id="password" type="password" placeholder="because..." autocomplete="off" autofocus aria-label="Password">
-        <button class="wide" type="submit">[ ENTER ]</button>
-        <div class="error" id="error" aria-live="polite"></div>
-      </form>
+      <div id="first-step">
+        <p style="color:#e0eee0; margin:22px 0 10px;">
+          who is your favourite drummer?
+        </p>
+      
+        <form id="password-form">
+          <input id="password" type="password"
+            placeholder="your answer..." autocomplete="off">
+          <button class="wide" type="submit">[ ENTER ]</button>
+          <div class="error" id="error"></div>
+        </form>
+      </div>
+      
+      <div id="second-step" class="hidden">
+        <p style="color:#e0eee0; margin:22px 0 10px;">
+          YOUR SECOND QUESTION GOES HERE
+        </p>
+      
+        <form id="second-form">
+          <input id="second-password" type="password"
+            placeholder="your answer..." autocomplete="off">
+          <button class="wide" type="submit">[ ENTER ]</button>
+          <div class="error" id="second-error"></div>
+        </form>
+      </div>
       <div class="footer">a tiny secret, just for you ♡</div>
     </section>
 
@@ -191,25 +198,45 @@
 
   <script>
     // Accepted answers are intentionally flexible: edit this list if you want.
-    const acceptedAnswers = ["koposova"];
-
-    const normalize = value => value
-      .toLocaleLowerCase()
-      .trim()
-      .replace(/ё/g, "е")
-      .replace(/\s+/g, " ");
-
-    document.getElementById("password-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const answer = normalize(document.getElementById("password").value);
-      if (acceptedAnswers.includes(answer)) {
-        document.getElementById("gate").classList.add("hidden");
-        document.getElementById("card").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        document.getElementById("error").textContent = "> access denied. try again, sweetheart ♡";
-      }
-    });
+   const acceptedAnswers = ["yaroslav", "yarik", "my boyfriend", "you"];
+      
+      // Варианты правильного ответа на второй вопрос
+      const secondAcceptedAnswers = ["YOUR ANSWER"];
+      
+      const normalize = value => value
+        .toLocaleLowerCase()
+        .trim()
+        .replace(/ё/g, "е")
+        .replace(/\s+/g, " ");
+      
+      document.getElementById("password-form").addEventListener("submit", event => {
+        event.preventDefault();
+      
+        const answer = normalize(document.getElementById("password").value);
+      
+        if (acceptedAnswers.includes(answer)) {
+          document.getElementById("first-step").classList.add("hidden");
+          document.getElementById("second-step").classList.remove("hidden");
+        } else {
+          document.getElementById("error").textContent =
+            "> access denied. try again, sweetheart ♡";
+        }
+      });
+      
+      document.getElementById("second-form").addEventListener("submit", event => {
+        event.preventDefault();
+      
+        const answer = normalize(document.getElementById("second-password").value);
+      
+        if (secondAcceptedAnswers.includes(answer)) {
+          document.getElementById("gate").classList.add("hidden");
+          document.getElementById("card").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          document.getElementById("second-error").textContent =
+            "> almost there... try again ♡";
+        }
+      });
 
     document.getElementById("yes-button").addEventListener("click", () => {
       document.getElementById("answer").classList.remove("hidden");
