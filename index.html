@@ -128,9 +128,22 @@
       <div class="topline"><span>private access terminal</span><span>NO. 001 ♡</span></div>
       <p class="prompt">&gt; this page is private.</p>
       <p class="prompt" id="gate-title">&gt; answer the question to enter:</p>
-      <p style="color:#e0eee0; margin:22px 0 10px;">who is your favourite drummer?</p>
+      <p style="color:#e0eee0; margin:22px 0 10px;">why?</p>
       <form id="password-form">
-        <input id="password" type="password" placeholder="your answer..." autocomplete="off" autofocus aria-label="Password">
+        <input id="password" type="password" placeholder="because..." autocomplete="off" autofocus aria-label="Password">
+        <button class="wide" type="submit">[ ENTER ]</button>
+        <div class="error" id="error" aria-live="polite"></div>
+      </form>
+      <div class="footer">a tiny secret, just for you ♡</div>
+    </section>
+
+    <section class="window" id="gate" aria-labelledby="gate-title">
+      <div class="topline"><span>private access terminal</span><span>NO. 001 ♡</span></div>
+      <p class="prompt">&gt; this page is private.</p>
+      <p class="prompt" id="gate-title">&gt; answer the question to enter:</p>
+      <p style="color:#e0eee0; margin:22px 0 10px;">why?</p>
+      <form id="password-form">
+        <input id="password" type="password" placeholder="because..." autocomplete="off" autofocus aria-label="Password">
         <button class="wide" type="submit">[ ENTER ]</button>
         <div class="error" id="error" aria-live="polite"></div>
       </form>
@@ -178,7 +191,7 @@
 
   <script>
     // Accepted answers are intentionally flexible: edit this list if you want.
-    const acceptedAnswers = ["yaroslav", "yarik", "my boyfriend", "you"];
+    const acceptedAnswers = ["koposova"];
 
     const normalize = value => value
       .toLocaleLowerCase()
